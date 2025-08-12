@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EuroMillions Generator</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #f0f0f0;
+        margin: 0;
+        padding: 0;
+    }
+    .container {
+        max-width: 400px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+        font-size: 1.5em;
+        margin-bottom: 10px;
+    }
+    button {
+        padding: 10px 20px;
+        font-size: 1.2em;
+        background-color: #007BFF;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background-color: #0056b3;
+    }
+    #result {
+        font-size: 1.4em;
+        margin-top: 15px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>EuroMillions Generator</h1>
+    <p>Generates numbers using common pairs/triplets</p>
+    <button onclick="generateNumbers()">Generate Numbers</button>
+    <div id="result"></div>
+</div>
+
+<script>
+const frequentPairs = [
+    [23, 44], [19, 39], [17, 42],
+    [25, 46], [5, 35], [27, 31],
+    [11, 50], [3, 48]
+];
+const frequentTriplets = [
+    [19, 23, 44], [17, 25, 46],
+    [5, 27, 31], [11, 23, 50]
+];
+
+function generateNumbers() {
+    let mainNums = new Set();
+    let stars = new Set();
+
+    // Add one frequent triplet
+    let triplet = frequentTriplets[Math.floor(Math.random() * frequentTriplets.length)];
+    triplet.forEach(num => mainNums.add(num));
+
+    // Add one frequent pair (if space left)
+    if (mainNums.size < 5) {
+        let pair = frequentPairs[Math.floor(Math.random() * frequentPairs.length)];
+        pair.forEach(num => {
+            if (mainNums.size < 5) mainNums.add(num);
+        });
+    }
+
+    // Fill remaining numbers
+    while (mainNums.size < 5) {
+        mainNums.add(Math.floor(Math.random() * 50) + 1);
+    }
+
+    // Generate stars (Lucky Stars)
+    while (stars.size < 2) {
+        stars.add(Math.floor(Math.random() * 12) + 1);
+    }
+
+    document.getElementById("result").innerHTML =
+        `<p>Main: ${Array.from(mainNums).sort((a,b) => a-b).join(', ')}<br>
+        Stars: ${Array.from(stars).sort((a,b) => a-b).join(', ')}</p>`;
+}
+</script>
+</body>
+</html>
